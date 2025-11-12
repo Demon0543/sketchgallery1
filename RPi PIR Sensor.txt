@@ -1,0 +1,31 @@
+RPi PIR Sensor
+
+import RPi.GPIO as GPIO #GPIO library
+import time #library for sleep
+
+GPIO.setmode(GPIO.BCM)
+
+PIR = 21
+BUZ = 22
+
+
+GPIO.setup(PIR, GPIO.IN)
+GPIO.setup(BUZ, GPIO.OUT)
+
+
+if __name__ =='__main__':
+    try:
+        while True:
+            PIR_State = GPIO.input(PIR)
+            if (PIR_State == True):
+                print ("Motion Detected")
+                GPIO.output (BUZ, GPIO.HIGH)
+                time.sleep(0.5)
+                GPIO.output (BUZ, GPIO.LOW)
+                time.sleep(1)
+            
+            else:
+                print ("No Motion")
+                
+    except KeyboardInterrupt:
+        GPIO.cleanup()

@@ -1,0 +1,18 @@
+RPi-LED Blinking
+
+import RPi.GPIO as GPIO                         
+ import time                          
+
+LEDpin = 4                                                  
+
+GPIO.setmode(GPIO.BCM)                     
+GPIO.setup(LEDpin, GPIO.OUT)                
+GPIO.setwarnings(False)                           
+
+while True:                                                    
+    GPIO.output(LEDpin, GPIO.HIGH)         
+    print(LED on)                                             
+    time.sleep(1)                                                     
+    GPIO.output(LEDpin, GPIO.LOW)         
+    print(LED off)                                            
+    time.sleep(1)

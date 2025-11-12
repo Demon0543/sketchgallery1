@@ -1,0 +1,15 @@
+Arduino_DC Motor
+
+
+int DCMotorpin = 13;  
+int delayT = 1000; 
+void setup() {
+
+}
+void loop() {
+
+digitalWrite(DCMotorpin, HIGH);
+ delay(delayT); 
+digitalWrite(DCMotorpin, LOW); 
+delay(delayT);
+}

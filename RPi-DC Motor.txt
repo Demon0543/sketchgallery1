@@ -1,0 +1,19 @@
+RPi-DC Motor
+
+
+import RPi.GPIO as GPIO                         
+ import time                           
+
+DCmoterpin = 4                                                   
+
+GPIO.setmode(GPIO.BCM)                      
+GPIO.setup(DCmoterRpin, GPIO.OUT)                
+GPIO.setwarnings(False)                           
+
+while True:                                                   
+    GPIO.output(DCmotorpin, GPIO.HIGH)         
+    print(DCmotor ON)                                            
+    time.sleep(1)                                                      
+    GPIO.output(DCmotorpin, GPIO.LOW)         
+    print(DCmotor OFF)                                          
+    time.sleep(1)

@@ -1,0 +1,22 @@
+Arduino_IR- Infrared Sensor
+int irsensor= 2;
+int buz = 8;
+void setup() {
+  Serial.begin(9600);
+  pinMode(irsensor, INPUT);
+   pinMode(buz, OUTPUT);
+}
+void loop() {
+  int sensorStatus= digitalRead (irsensor);
+  if(sensorStatus==1)
+  {
+    digitalWrite(buz, HIGH);
+    Serial.println("object detected");
+  }
+  else
+  {
+    digitalWrite(buz, LOW);
+    Serial.println(" no object");
+  }
+   delay(5);                        
+}

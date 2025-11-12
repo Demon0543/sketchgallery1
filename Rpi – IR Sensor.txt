@@ -1,0 +1,26 @@
+Rpi – IR Sensor
+import RPi.GPIO as GPIO
+import time
+
+
+IRsensor = 16
+buzzer = 18
+
+
+GPIO.setmode(GPIO.BOARD)
+GPIO.setup(IRsensor,GPIO.IN)
+GPIO.setup(buzzer,GPIO.OUT)
+
+GPIO.output(buzzer,False)
+try: 
+   while True:
+      if GPIO.input(IRsensor):
+          GPIO.output(buzzer,True)
+          print "Object Detected"
+          while GPIO.input(IRsensor):
+              time.sleep(0.2)
+      else:
+          GPIO.output(buzzer,False)
+          print "No Object"
+except KeyboardInterrupt:
+    GPIO.cleanup()
